@@ -38,7 +38,7 @@ MARKETING_HUB_RELEASE="$RELEASE" docker compose config --quiet
 ./scripts/healthcheck.sh
 ```
 
-O script exporta somente arquivos rastreados do commit com `git archive`, gera a imagem local `marketing-hub-ia:<SHA>` e espera o healthcheck. Um primeiro deploy com falha remove o container do próprio serviço. Docker Hub e o registry do npm precisam estar acessíveis durante o primeiro build. O runtime e os computadores dos usuários dispensam Node.js local.
+O script exporta somente arquivos rastreados do commit com `git archive`, gera a imagem local `marketing-hub-ia:<SHA>` e espera o healthcheck. Um primeiro deploy com falha remove o container do próprio serviço. Docker Hub, o registry do npm e os repositórios de pacotes do Alpine e do Nginx precisam estar acessíveis durante o primeiro build da Etapa 001.2. O runtime e os computadores dos usuários dispensam Node.js local.
 
 ## Atualização
 
@@ -108,3 +108,7 @@ O exemplo é aplicado manualmente após aprovação. Durante a revisão, o acess
 | Logs | Até três arquivos de cerca de 10 MiB para o serviço. |
 
 As estimativas e a aplicação efetiva dos limites por cgroups devem ser conferidas na VPS. Os limites configurados correspondem a 500000000 nanocpus, 134217728 bytes e 64 processos. Monitore memória e disco, especialmente sem swap e ao manter imagens de múltiplas revisões. Revise atualizações das imagens base e dependências em novos commits. Hosts, imagens e cache são pontos de disponibilidade distintos. Sem DNS e Caddy confirmados, valide pelo loopback ou túnel autorizado.
+
+## Atualização candidata da Etapa 001.2
+
+Confira a revisão instalada e a candidata em [Continuidade](CONTINUIDADE.md). Após aprovação, use `feature/001-2-homologacao` como `REF_APROVADA` no procedimento de atualização e o SHA candidato como `RELEASE`. Verifique o serviço pelo loopback e pelo domínio de homologação autenticado. A imagem fixa Nginx 1.30.9 via APK assinado e atualiza os pacotes do Alpine no build. Conserve a imagem homologada para rollback, pois uma reconstrução pode resolver revisões de pacotes Alpine mais recentes. Se houver regressão, execute o [rollback](#rollback) e repita as verificações local e autenticada.
