@@ -1,0 +1,7 @@
+# Substitua o domínio e configure o hash no ambiente do serviço Caddy.
+homologacao.example.com {
+	basic_auth {
+		homologador {$MARKETING_HUB_PASSWORD_HASH}
+	}
+	reverse_proxy 127.0.0.1:3000
+}

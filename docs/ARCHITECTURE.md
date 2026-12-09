@@ -16,4 +16,6 @@ Na Etapa 002, substituir o adaptador síncrono por serviços assíncronos autori
 
 Os contratos em `src/integrations.ts` cobrem os seis módulos de IA, métricas ausentes, eventos assinados, CRM, campanhas e publicação por APIs oficiais. A futura nota estratégica deve ser validada entre 0 e 100 e comunicar a avaliação de critérios, sem estimar probabilidade de resultados.
 
-Hospedagem planejada para a SPA no Cloudflare, Supabase gerenciado para banco, Auth e Storage, e serviços leves e isolados na VPS existente quando aprovados. Consulte [implantação](DEPLOYMENT.md).
+## Homologação da Etapa 001.1
+
+O build multi-stage usa Node.js somente na compilação. Nginx executa como UID 101 no runtime, atende na porta interna 8080 e faz fallback para `index.html` nos acessos diretos do React Router. Docker Compose usa rede própria e limita o publish da porta 3000 ao loopback do host. O proxy HTTPS autenticado, quando aprovado, encaminha requisições ao loopback; registros demonstrativos continuam no navegador. Consulte o [guia de implantação na VPS](VPS_DEPLOYMENT.md).

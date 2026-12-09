@@ -1,5 +1,12 @@
 # Histórico
 
+## Etapa 001.1 — Preparação da homologação na VPS
+
+- Build multi-stage com Node.js LTS e runtime Nginx sem root, com fallback para a SPA e endpoint de saúde.
+- Compose com rede dedicada, publicação no loopback e limites de recursos do runtime.
+- Instalação e atualização por commit ou tag, verificação de saúde e rollback da imagem anterior.
+- Guia da VPS e exemplo de proxy Caddy com autenticação sobre HTTPS.
+
 ## 0.1.0 — Etapa 001
 
 - Layout responsivo com 13 módulos e seletor de empresas.
