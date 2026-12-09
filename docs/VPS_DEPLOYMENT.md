@@ -79,6 +79,8 @@ curl --fail --silent --show-error -o /dev/null http://127.0.0.1:3000/calendario
 docker port marketing-hub-ia
 docker inspect -f '{{.HostConfig.RestartPolicy.Name}} {{.State.Health.Status}}' marketing-hub-ia
 docker logs --tail 50 marketing-hub-ia
+docker info --format '{{.CgroupDriver}}'
+docker inspect -f '{{.HostConfig.NanoCpus}} {{.HostConfig.Memory}} {{.HostConfig.PidsLimit}}' marketing-hub-ia
 docker stats --no-stream marketing-hub-ia
 ```
 
@@ -105,4 +107,4 @@ O exemplo é aplicado manualmente após aprovação. Durante a revisão, o acess
 | Build | Reserve cerca de 1–2 GiB de RAM e 2 GiB de disco para base Node, dependências e cache. A compilação pode usar as duas vCPUs e deve ocorrer em horário de baixa carga. |
 | Logs | Até três arquivos de cerca de 10 MiB para o serviço. |
 
-As estimativas devem ser conferidas na VPS. Monitore memória e disco, especialmente sem swap e ao manter imagens de múltiplas revisões. Revise atualizações das imagens base e dependências em novos commits. Hosts, imagens e cache são pontos de disponibilidade distintos. Sem DNS e Caddy confirmados, valide pelo loopback ou túnel autorizado.
+As estimativas e a aplicação efetiva dos limites por cgroups devem ser conferidas na VPS. Os limites configurados correspondem a 500000000 nanocpus, 134217728 bytes e 64 processos. Monitore memória e disco, especialmente sem swap e ao manter imagens de múltiplas revisões. Revise atualizações das imagens base e dependências em novos commits. Hosts, imagens e cache são pontos de disponibilidade distintos. Sem DNS e Caddy confirmados, valide pelo loopback ou túnel autorizado.
