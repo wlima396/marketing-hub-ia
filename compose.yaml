@@ -1,0 +1,36 @@
+name: marketing-hub-ia
+
+services:
+  web:
+    image: marketing-hub-ia:${MARKETING_HUB_RELEASE:?Informe o commit da imagem}
+    container_name: marketing-hub-ia
+    ports:
+      - "127.0.0.1:3000:8080"
+    networks:
+      - marketing
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /srv/marketing-hub/index.html && test \"$(wget -Y off -q -O - http://127.0.0.1:8080/health)\" = ok"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    cpus: 0.50
+    mem_limit: 128m
+    pids_limit: 64
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  marketing:
+    driver: bridge

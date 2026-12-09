@@ -142,6 +142,12 @@ test("criação, revisão, agendamento, nova aprovação e calendário", async (
   );
   await page.getByRole("button", { name: "Agendar", exact: true }).click();
   await expect(page.getByText("Agendado", { exact: true })).toBeVisible();
+  const slot = page.getByLabel("Data e hora · São Paulo");
+  await slot.fill("2027-01-12T19:15");
+  await page.getByRole("button", { name: "Agendar", exact: true }).click();
+  await expect(page.getByText(/Agendado para .*19:15.*São Paulo/)).toBeVisible();
+  await page.reload();
+  await expect(slot).toHaveValue("2027-01-12T19:15");
   await menu(page, "Calendário editorial");
   await page.getByLabel("Rede social").selectOption("Instagram");
   await page.getByLabel("Formato").selectOption("Carrossel");

@@ -15,6 +15,14 @@ npm run dev
 
 Abra [http://localhost:3000](http://localhost:3000). O piloto demonstrativo abre na Nutri Marcela. Use o seletor para alternar entre empresas. O calendário começa em janeiro de 2027.
 
+## Homologação na VPS
+
+A Etapa 001.1 prepara o build React em Docker com Nginx, disponível no loopback da VPS. A aplicação continua em **MODO DEMONSTRAÇÃO**. O acesso remoto poderá usar HTTPS com autenticação no proxy após homologação. Consulte [instalação, atualização, rollback e verificação de saúde](docs/VPS_DEPLOYMENT.md).
+
+## Homologação funcional
+
+A Etapa 001.2 revisa os 13 módulos, corrige o cabeçalho e testa navegação e dados demonstrativos no build Docker. Consulte o [roteiro de homologação](docs/HOMOLOGACAO_001.md), as [evidências](docs/TEST_REPORT.md) e o [registro de continuidade](docs/CONTINUIDADE.md).
+
 ## Verificar
 
 ```shell
