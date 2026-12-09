@@ -139,6 +139,7 @@ small {
 .sidebar nav {
   padding: 9px 12px;
   overflow: auto;
+  overscroll-behavior: contain;
   flex: 1;
 }
 .nav-group {
@@ -193,9 +194,7 @@ small {
   min-width: 0;
 }
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 3;
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -446,6 +445,7 @@ main {
   gap: 10px;
 }
 .metric {
+  overflow-wrap: anywhere;
   padding: 11px 12px;
   min-height: 102px;
 }
@@ -803,6 +803,9 @@ main {
     transform: translateX(-100%);
     width: min(262px, 85vw);
     transition: transform 0.18s;
+  }
+  body:has(.sidebar.open) {
+    overflow: hidden;
   }
   .sidebar.open {
     visibility: visible;

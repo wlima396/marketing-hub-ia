@@ -3,7 +3,8 @@
 | Etapa | Entrega                                         | Estado                               |
 | ----- | ----------------------------------------------- | ------------------------------------ |
 | 001   | Fundação e demonstração no Codex Cloud          | Implementada, aguardando homologação |
-| 001.1 | Preparação Docker da homologação na VPS         | Implantação aguarda homologação      |
+| 001.1 | Preparação Docker da homologação na VPS         | Implantada conforme operador         |
+| 001.2 | Homologação funcional e continuidade           | PR em revisão                        |
 | 002   | Supabase, Auth, autorização e RLS               | Pendente                             |
 | 003   | Estratégia e conteúdo com IA                    | Pendente                             |
 | 004   | Templates, artes e materiais                    | Pendente                             |
