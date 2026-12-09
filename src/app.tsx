@@ -1,4 +1,11 @@
-import { Component, Suspense, lazy, useState, type ReactNode } from "react";
+import {
+  Component,
+  Suspense,
+  lazy,
+  useLayoutEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   NavLink,
   Link,
@@ -186,6 +193,9 @@ export function App() {
   const { company, db, select, notice, error, dismiss } = useWorkspace();
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  useLayoutEffect(() => {
+    if (!location.hash) window.scrollTo(0, 0);
+  }, [location.pathname, location.hash]);
   const active = groups
     .flatMap((group) => group.items)
     .find((item) =>

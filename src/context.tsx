@@ -69,7 +69,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         error,
         dismiss: () => {
           setNotice("");
-          setState({ ...state, error: "", unreadable: false });
+          setState({ ...state, error: "" });
         },
       }}
     >
